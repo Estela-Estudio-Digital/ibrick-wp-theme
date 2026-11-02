@@ -71,9 +71,8 @@ include(locate_template('./includes/templates/proyectos_destacados.php', false, 
 
 ?>
 
-<?php include(locate_template('./includes/templates/whatsapp-floating-btn.php', false, false)); ?>
+<?php include(locate_template('./includes/templates/whatsapp-widget.php', false, false)); ?>
 
-<?php include(locate_template('./includes/templates/whatsapp-modal.php', false, false)); ?>
 
   <?php
   include(locate_template('./includes/templates/banner-pasos.php', false, false));

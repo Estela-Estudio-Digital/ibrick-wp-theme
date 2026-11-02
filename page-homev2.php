@@ -226,8 +226,7 @@ include(locate_template('./includes/templates/proyectos_destacados.php', false, 
     <img src="<?php bloginfo('template_directory');?>/assets/img/muevete.jpg" alt="Muevete" class="w-100">
 </section>
 
-<?php include(locate_template('./includes/templates/whatsapp-floating-btn.php', false, false)); ?>
-<?php include(locate_template('./includes/templates/whatsapp-modal.php', false, false)); ?>
+<?php include(locate_template('./includes/templates/whatsapp-widget.php', false, false)); ?>
 
 <!-- Home Video Modal -->
 <div class="modal fade" id="homeVideo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">

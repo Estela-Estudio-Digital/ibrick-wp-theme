@@ -963,4 +963,19 @@ $(function () {
 
     $(".form-modal").removeClass("form-modal-open");
   });
+
+  // Widget WhatsApp v2 (Brisa + asesores)
+  const $bwWidget = $("#bwWidget");
+  const bwToggle = (open) => {
+    $bwWidget.toggleClass("open", open);
+    $("#bwFab").attr("aria-expanded", $bwWidget.hasClass("open"));
+  };
+  $("#bwFab").on("click", () => bwToggle());
+  $("#bwClose").on("click", () => bwToggle(false));
+  $(document).on("click", (e) => {
+    if (!$(e.target).closest("#bwWidget").length) bwToggle(false);
+  });
+  $(document).on("keydown", (e) => {
+    if (e.key === "Escape") bwToggle(false);
+  });
 });

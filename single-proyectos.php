@@ -684,28 +684,17 @@ include(locate_template('./includes/templates/banner-pasos.php', false, false));
         ?>
 
 <?php endif; ?>
-<?php if ($whatsapp || $correos_ventas) : ?>
+<?php include(locate_template('./includes/templates/whatsapp-widget.php', false, false)); ?>
+<?php if ($correos_ventas) : ?>
 <section class="contact-floating-container">
     <ul class="contact-floating-list mb-4 mr-4 d-flex flex-column justify-content-between align-items-end">
-        <?php if ($correos_ventas) : ?>
             <li class="contact-floating-form">
                 <a href="#" class="contact-floating-link contactFloatingForm d-block">
                     <img class="w-100" src="<?php bloginfo('template_directory');?>/assets/img/btn-form.svg" alt="contacto" width="60" height="60">
                 </a>
             </li>
-        <?php endif; ?>
-        <?php if ($whatsapp) : ?>
-            <li class="contact-floating-whatsapp">
-              <a href="<?php echo 'https://wa.me/' . $whatsapp . '/?text=' . urlencode($whatsappText); ?>" target="_blank" rel="noopener" aria-label="Contáctanos por WhatsApp" class="contact-floating-link whatsappButton" id="whatsappButton" data-message="<?php echo the_title(); ?>" data-number="<?php echo $whatsapp; ?>">
-                <img class="w-100" src="<?php bloginfo('template_directory');?>/assets/img/btn-whataspp.svg" alt="contacto" width="120" height="50">
-              </a>
-            </li>
-        <?php endif; ?>
     </ul>
 </section>
-    <?php
-      include locate_template('./includes/templates/whatsapp-modal.php', false, false);
-    ?>
 <div class="form-modal bg-white">
     <div class="p-5">
         <div class="form-modal-header">
