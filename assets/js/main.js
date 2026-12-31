@@ -3,7 +3,8 @@ $(function () {
   sbjs.init();
   $('[data-toggle="tooltip"]').tooltip();
 
-  const isHome = window.location.pathname === "/" || window.location.pathname === "/#";
+  const isHome =
+    window.location.pathname === "/" || window.location.pathname === "/#";
   // Menú Hamburguer
   const setDataToSend = () => {
     try {
@@ -19,7 +20,13 @@ $(function () {
         whatsapp = project_data.data[0].whatsapp,
         superficieUtil = project_data.data[0].superficieUtil,
         superficieTerraza = project_data.data[0].superficieTerraza,
-        superficieTotal = project_data.data[0].superficieTotal;
+        superficieTotal = project_data.data[0].superficieTotal,
+        nombreAsesor = project_data.data[0].nombreAsesor,
+        cargoAsesor = project_data.data[0].cargoAsesor,
+        emailAsesor = project_data.data[0].emailAsesor,
+        telefonoAsesor = project_data.data[0].telefonoAsesor,
+        direccionSalaVentas = project_data.data[0].direccionSalaVentas,
+        horarioAtencion = project_data.data[0].horarioAtencion;
       $(".nombreProyecto").val(nombreProyecto);
       $(".correosVentas").val(correosVentas);
       $(".logoProyecto").val(logoProyecto);
@@ -30,6 +37,13 @@ $(function () {
       $(".corresponde").val(corresponde);
       $(".unidades").val(unidades);
       $(".whatsappProject").val(whatsapp);
+
+      $(".nombreAsesor").val(nombreAsesor);
+      $(".cargoAsesor").val(cargoAsesor);
+      $(".emailAsesor").val(emailAsesor);
+      $(".telefonoAsesor").val(telefonoAsesor);
+      $(".direccionSalaVentas").val(direccionSalaVentas);
+      $(".horarioAtencion").val(horarioAtencion);
 
       $(".superficieUtil").val(superficieUtil);
       $(".superficieTerraza").val(superficieTerraza);
@@ -70,35 +84,29 @@ $(function () {
   // Contextuales
   $(".contactFloatingForm").on("click", function (e) {
     e.preventDefault();
-    $(".form-modal").addClass("form-modal-open");
+    $(".form-modal").toggleClass("form-modal-open");
   });
   $("#formModalClose").on("click", function (e) {
     e.preventDefault();
     $(".form-modal").removeClass("form-modal-open");
   });
-  $(".whatsappButton").on("click", function (e) {
-    e.preventDefault();
-    $(".ws-form").removeClass("d-none");
-    $(".whatsapp-modal").addClass("whatsapp-modal-open");
-    if (isHome) {
-      console.log('esHome');
-      $(".ws-project").show();
-      $(".ws-form").addClass("d-none");
-    }
-  });
+  // $("#whatsappButton").on("click", function (e) {
+  //   e.preventDefault();
+  //   if (isHome) {
+  //     $(".ws-form").addClass("d-none");
+  //     $(".ws-project").show();
+  //     $(".whatsapp-modal").toggleClass("whatsapp-modal-open");
+  //     return;
+  //   }
+  //   // $(".ws-form").removeClass("d-none");
+  // });
 
   $("#selectProjectWhatsapp").on("click", function (e) {
     e.preventDefault();
     console.log("selectProjectWhatsapp");
     $(".ws-project").show();
     $(".ws-form").addClass("d-none");
-  })
-
-  if (window.innerWidth >= 768) {
-    setTimeout(function () {
-      $(".whatsapp-modal").addClass("whatsapp-modal-open");
-    }, 500);
-  }
+  });
 
   $(".whatsappModalClose").on("click", function (e) {
     e.preventDefault();
@@ -133,17 +141,19 @@ $(function () {
     $(".ws-form").removeClass("d-none");
   });
 
+  $(".formulario_page_contacto")
+    .find(".nombreProyecto")
+    .val($("#selectNombreProyecto").val());
+
+  $("#selectNombreProyecto").on("change", function () {
+    $(".formulario_page_contacto").find(".nombreProyecto").val($(this).val());
+  });
+
   // Menú fixed
   $(".menu-nav-fixed").fadeOut();
   $(".follow-button-pay").fadeOut();
 
   $(window).scroll(function () {
-    // if ($(this).scrollTop() >= 731) {
-    //   $(".follow-button-pay").removeClass("d-none").addClass("d-flex");
-    // } else {
-    //   $(".follow-button-pay").removeClass("d-flex").addClass("d-none");
-    // }
-
     if ($(this).scrollTop() >= 730) {
       $(".menu-nav-fixed").fadeIn();
       $(".follow-button-pay").fadeIn();
@@ -216,6 +226,10 @@ $(function () {
     }
   });
 
+  $(".formulario-general select").on("change", function () {
+    $(this).valid();
+  });
+
   // Video Background
   var videoSrc = "";
   $(".playvideo").click(function () {
@@ -266,6 +280,8 @@ $(function () {
 
   $(".master-carousel").owlCarousel({
     items: 1,
+    autoplay: true,
+    dots: true,
   });
 
   $(".gallery-caarousel").owlCarousel({
@@ -429,7 +445,8 @@ $(function () {
   var igAbsoluteHeight = $(".img-absolute").height();
 
   $(".bg-img").height(igAbsoluteHeight);
-  $(".contactoModalBtn").on("click", function () {
+  $(".contactoModalBtn").on("click", function (e) {
+    e.preventDefault();
     $("#contacto-form-modal").modal("show");
   });
 
@@ -445,25 +462,23 @@ $(function () {
     setDataToSend();
   }
 
-  (sbjMedio = sbjs.get.current.mdm), (sbjFuente = sbjs.get.current.src);
+  (sbjMedio = sbjs.get.current.mdm), (sbjFuente = sbjs.get.current.src), (sbjPrimerMedio = sbjs.get.first.mdm), (sbjPrimerFuente = sbjs.get.first.src);
 
   $(".fuenteSbj").val(sbjFuente);
   $(".medioSbj").val(sbjMedio);
+  $(".primerFuenteSbj").val(sbjPrimerFuente);
+  $(".primerMedioSbj").val(sbjPrimerMedio);
 
   $("#agendarConCalenly").on("click", function () {
     Calendly.initPopupWidget({ url: "https://calendly.com/ibrick/30min" });
     return false;
   });
 
-  $(".whatsappButton").on("click", function () {});
-
-  $(".boton_enviar_whatsapp").on("click", function () {});
-
-  $(".cotizacionHit").on("click", function () {});
-
   // Validacion de Formularios
   $(".wpcf7Whatsapp").on("wpcf7mailsent", function (event) {
-    sendFormEventToGTM(event);
+    if (event.originalEvent) {
+      window.BrickEventLib.handleWPCF7Events(event.originalEvent);
+    }
     const telefonoProyectoWhatsapp = event.detail.inputs[3].value,
       nombreProyectoWhatsapp = event.detail.inputs[0].value,
       nombreClienteWhatsapp = event.detail.inputs[7].value;
@@ -476,6 +491,34 @@ $(function () {
       $(".whatsapp-modal").removeClass("whatsapp-modal-open");
     }
   });
+	
+	  $(".wpcf7Contact").on("wpcf7mailsent", function (event) {
+    let contactName = event.target["inputNameFloatante"]?.value || "";
+
+    Swal.fire({
+      title: `¡Gracias ${contactName} por contactarnos!`,
+      iconHtml:
+        '<img src="https://ibrick.cl/wp-content/uploads/2022/08/happy.png" width="90">',
+      customClass: {
+        icon: "no-border",
+      },
+      html: `<div class="d-flex flex-column align-items-center justify-content-center w-100">
+      <p>Pronto un ejecutivo te contactará.</p>
+      <p>Cuéntale a un amigo sobre Brick Inmobiliaria</p>
+      <div>
+        <a href="https://www.addtoany.com/add_to/facebook?linkurl=${window.location.href}" target="_blank"><img src="https://static.addtoany.com/buttons/facebook.svg" width="32" height="32" style="background-color:royalblue"></a>
+        <a href="https://www.addtoany.com/add_to/twitter?linkurl=${window.location.href}" target="_blank"><img src="https://static.addtoany.com/buttons/twitter.svg" width="32" height="32" style="background-color:rgb(29, 155, 240)"></a>
+        <a href="https://www.addtoany.com/add_to/email?linkurl=${window.location.href}" target="_blank"><img src="https://static.addtoany.com/buttons/email.svg" width="32" height="32" style="background-color:royalblue"></a>
+        <a href="https://www.addtoany.com/add_to/whatsapp?linkurl=${window.location.href};linkname=${document.title}" target="_blank"><img src="https://static.addtoany.com/buttons/whatsapp.svg" width="32" height="32" style="background-color:rgb(18, 175, 10)"></a>
+      </div>
+    </div>`,
+      icon: "success",
+      confirmButtonText: "Cerrar",
+    });
+    $(".form-modal").removeClass("form-modal-open");
+  });
+	
+	
   $(".wpcf7Floatante").on("wpcf7mailsent", function (event) {
     let contactName = event.target["inputNameFloatante"]?.value || "";
 
@@ -522,6 +565,12 @@ $(function () {
       confirmButtonText: "Cerrar",
     });
     $(".form-modal").removeClass("form-modal-open");
+  });
+
+  // Mensajes Personalizados - Configurar ANTES de los validadores
+  jQuery.extend(jQuery.validator.messages, {
+    required: "Este campo es obligatorio.",
+    digits: "Por favor ingresa sólo números.",
   });
 
   // Validacion de Formularios
@@ -715,6 +764,9 @@ $(function () {
         minlength: 9,
         maxlength: 9,
       },
+      selectRenta: {
+        required: true,
+      },
       texAreaMensajeCotizar: {
         required: false,
       },
@@ -733,15 +785,18 @@ $(function () {
           "Introduce al menos {0} carácteres."
         ),
       },
+      selectRenta: {
+        required: "Selecciona una opción.",
+      },
     },
     submitHandler: function (form) {},
     errorPlacement: function (error, element) {
-      $(element).parents(".form-group").append(error);
+      if (element.is("select")) {
+        $(element).parent(".form-group").append(error);
+      } else {
+        $(element).parents(".form-group").append(error);
+      }
     },
-  });
-  //Mensajes Personalizados
-  jQuery.extend(jQuery.validator.messages, {
-    digits: "Por favor ingresa sólo números.",
   });
   //Verificación de rut desde plugin, solo muestra datos en consola
   $(".Rut").Rut({
@@ -755,7 +810,7 @@ $(function () {
     //digito_verificador: "#digito-verificador",
     //format: false,
   });
-  $(".formulario-general").on("keyup keypress", function (e) {
+  $(".formulario-general").on("keyup keypress change", function (e) {
     if ($(this).valid()) {
       $(this).find(".boton_enviar").prop("disabled", false);
     } else {
@@ -828,12 +883,13 @@ $(function () {
   })();
 
   $(".brickcf7").on("wpcf7mailsent", function (event) {
-    sendFormEventToGTM(event);
-    const pdfUrl = event.detail.apiResponse.pdf_api_response_url;
-    const token = event.detail.apiResponse.pdf_api_client_token;
-    const cotId = event.detail.apiResponse.pdf_api_cot_id;
-    const leadEmail = event.detail.inputs[7].value;
-    const leadPhone = event.detail.inputs[9].value;
+    if (event.originalEvent) {
+      window.BrickEventLib.handleWPCF7Events(event.originalEvent);
+    }
+    // La URL del PDF la obtiene el servidor; el token de PlanOK nunca llega al navegador.
+    const pdfUrl = event.detail.apiResponse.pdf_api_pdf_url;
+    // const leadEmail = event.detail.inputs[7].value;
+    // const leadPhone = event.detail.inputs[9].value;
 
     let contactName = event.target["inputNameContact"]?.value || "";
 
@@ -872,373 +928,41 @@ $(function () {
     $(".swal2-confirm").removeClass("swal2-styled");
     $(".swal2-confirm").addClass("btn btn-secondary cotizar-btn d-none");
 
-    if (!pdfUrl?.error_data && token && cotId) {
-      console.log({ pdfUrl, token, cotId });
-      const hasError = cotId[0]?.hasError;
-
-      if (!hasError && !cotId?.message) {
-        $(".btn-pok-spinner").show();
-        const myHeaders = new Headers();
-        myHeaders.append("accept", "application/json");
-        myHeaders.append("Authorization", token);
-
-        const requestOptions = {
-          method: "GET",
-          headers: myHeaders,
-          redirect: "follow",
-        };
-
-        fetch(
-          "https://api-gci-rest.integracionplanok.io/api/cotizaciones/" +
-            cotId[0].id_cotizacion +
-            "/pdf?tipoDescarga=0",
-          requestOptions
-        )
-          .then((response) => response.json())
-          .then((result) => {
-            if (result?.url) {
-              $(".btn-pok-cot").attr("href", result.url);
-              $(".btn-pok-spinner").removeClass("d-flex").addClass("d-none");
-              $(".btn-pok-cot").removeClass("d-none");
-
-              $("#inputNamePok").val(event.target.inputNameCotizar.value);
-              $("#inputLastNamePok").val(
-                event.target.inputLastNameCotizar.value
-              );
-              $("#inputEmailPok").val(event.target.inputEmailCotizar.value);
-              $("#inputUrlPok").val(result.url);
-            }
-          })
-          .catch((error) => {
-            console.error(error);
-            $(".btn-pok-spinner").hide();
-            $(".swal2-confirm").removeClass("cotizar-btn");
-          })
-          .finally(() => {
-            $(".swal2-confirm.cotizar-btn").removeClass("d-none");
-          });
-      }
-      $(".btn-spinner").hide();
+    let fireCotEmail = false;
+    $(".btn-pok-spinner").removeClass("d-flex").addClass("d-none");
+    if (pdfUrl) {
+      $(".btn-pok-cot").attr("href", pdfUrl).removeClass("d-none");
+      $("#inputNamePok").val(event.target.inputNameCotizar.value);
+      $("#inputLastNamePok").val(event.target.inputLastNameCotizar.value);
+      $("#inputEmailPok").val(event.target.inputEmailCotizar.value);
+      $("#inputUrlPok").val(pdfUrl);
+      fireCotEmail = true;
     }
+    $(".swal2-confirm.cotizar-btn").removeClass("d-none");
+    $(".btn-spinner").hide();
 
     $(".swal2-confirm.cotizar-btn").on("click", function () {
-      $("#formulario_cotizar_ok").submit();
+      if (fireCotEmail) {
+        $("#formulario_cotizar_ok").submit();
+      }
     });
 
     $(".form-modal").removeClass("form-modal-open");
   });
-});
-
-addEventListener("message", function (message) {
-  try {
-    if (
-      message.data &&
-      typeof message.data === "string" &&
-      message.data.includes("planOkLead")
-    ) {
-      const dataObj = JSON.parse(message.data);
-      dataLayer.push(dataObj);
-    }
-
-    if (
-      message.data &&
-      typeof message.data === "string" &&
-      message.data.includes("chatbotLead")
-    ) {
-      const dataObj = JSON.parse(message.data);
-      dataLayer.push({
-        ...dataObj,
-        event: dataObj.event,
-        leadEmail: dataObj.clientEmail,
-        leadPhone: dataObj.clientPhone,
-        projectTitle: dataObj.project,
-      });
-    }
-  } catch (e) {
-    console.log(e);
-  }
-});
-
-// send events to GTM from FORMS
-function _define_property(obj, key, value) {
-  if (key in obj) {
-    Object.defineProperty(obj, key, {
-      value: value,
-      enumerable: true,
-      configurable: true,
-      writable: true,
-    });
-  } else {
-    obj[key] = value;
-  }
-  return obj;
-}
-function _object_spread(target) {
-  for (var i = 1; i < arguments.length; i++) {
-    var source = arguments[i] != null ? arguments[i] : {};
-    var ownKeys = Object.keys(source);
-    if (typeof Object.getOwnPropertySymbols === "function") {
-      ownKeys = ownKeys.concat(
-        Object.getOwnPropertySymbols(source).filter(function (sym) {
-          return Object.getOwnPropertyDescriptor(source, sym).enumerable;
-        })
-      );
-    }
-    ownKeys.forEach(function (key) {
-      _define_property(target, key, source[key]);
-    });
-  }
-  return target;
-}
-function ownKeys(object, enumerableOnly) {
-  var keys = Object.keys(object);
-  if (Object.getOwnPropertySymbols) {
-    var symbols = Object.getOwnPropertySymbols(object);
-    if (enumerableOnly) {
-      symbols = symbols.filter(function (sym) {
-        return Object.getOwnPropertyDescriptor(object, sym).enumerable;
-      });
-    }
-    keys.push.apply(keys, symbols);
-  }
-  return keys;
-}
-function _object_spread_props(target, source) {
-  source = source != null ? source : {};
-  if (Object.getOwnPropertyDescriptors) {
-    Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));
-  } else {
-    ownKeys(Object(source)).forEach(function (key) {
-      Object.defineProperty(
-        target,
-        key,
-        Object.getOwnPropertyDescriptor(source, key)
-      );
-    });
-  }
-  return target;
-}
-var BASE_EVENT_NAME = "newFormSubmissionEvent";
-function sendDataToGTM(data) {
-  dataLayer.push(data);
-}
-function cleanText(text) {
-  var _doc_body;
-  var parser = new DOMParser();
-  var doc = text ? parser.parseFromString(text, "text/html") : "";
-  return (
-    (doc === null || doc === void 0
-      ? void 0
-      : (_doc_body = doc.body) === null || _doc_body === void 0
-      ? void 0
-      : _doc_body.textContent) || text
-  );
-}
-function sendModelEventToGTM(event) {
-  var _event_detail_inputs_,
-    _event_detail,
-    _event_detail_inputs_1,
-    _event_detail1,
-    _event_detail_inputs_2,
-    _event_detail2,
-    _event_detail_inputs_3,
-    _event_detail3;
-  var formName = "planOk";
-  var projectTitle = cleanText(
-    (_event_detail = event.detail) === null || _event_detail === void 0
-      ? void 0
-      : (_event_detail_inputs_ = _event_detail.inputs[0]) === null ||
-        _event_detail_inputs_ === void 0
-      ? void 0
-      : _event_detail_inputs_.value
-  );
-  var modelTitle = cleanText(
-    (_event_detail1 = event.detail) === null || _event_detail1 === void 0
-      ? void 0
-      : (_event_detail_inputs_1 = _event_detail1.inputs[2]) === null ||
-        _event_detail_inputs_1 === void 0
-      ? void 0
-      : _event_detail_inputs_1.value
-  );
-  var leadEmail =
-    (_event_detail2 = event.detail) === null || _event_detail2 === void 0
-      ? void 0
-      : (_event_detail_inputs_2 = _event_detail2.inputs[19]) === null ||
-        _event_detail_inputs_2 === void 0
-      ? void 0
-      : _event_detail_inputs_2.value;
-  var leadPhone =
-    (_event_detail3 = event.detail) === null || _event_detail3 === void 0
-      ? void 0
-      : (_event_detail_inputs_3 = _event_detail3.inputs[21]) === null ||
-        _event_detail_inputs_3 === void 0
-      ? void 0
-      : _event_detail_inputs_3.value;
-  dataLayer.push({
-    event: BASE_EVENT_NAME,
-    leadType: formName,
-    leadEmail: leadEmail,
-    leadPhone: leadPhone,
-    projectTitle: projectTitle,
-    modelTitle: modelTitle,
+	
+  // Widget WhatsApp v2 (Brisa + asesores)
+  const $bwWidget = $("#bwWidget");
+  const bwToggle = (open) => {
+    $bwWidget.toggleClass("open", open);
+    $("#bwFab").attr("aria-expanded", $bwWidget.hasClass("open"));
+  };
+  $("#bwFab").on("click", () => bwToggle());
+  $("#bwClose").on("click", () => bwToggle(false));
+  $(document).on("click", (e) => {
+    if (!$(e.target).closest("#bwWidget").length) bwToggle(false);
   });
-}
-function sendGralEventToGTM(event) {
-  var _event_detail_inputs_,
-    _event_detail,
-    _event_detail_inputs_1,
-    _event_detail1,
-    _event_detail_inputs_2,
-    _event_detail2;
-  var formName = "general";
-  var leadEmail =
-    (_event_detail = event.detail) === null || _event_detail === void 0
-      ? void 0
-      : (_event_detail_inputs_ = _event_detail.inputs[5]) === null ||
-        _event_detail_inputs_ === void 0
-      ? void 0
-      : _event_detail_inputs_.value;
-  var leadPhone =
-    (_event_detail1 = event.detail) === null || _event_detail1 === void 0
-      ? void 0
-      : (_event_detail_inputs_1 = _event_detail1.inputs[6]) === null ||
-        _event_detail_inputs_1 === void 0
-      ? void 0
-      : _event_detail_inputs_1.value;
-  var projectTitle = cleanText(
-    (_event_detail2 = event.detail) === null || _event_detail2 === void 0
-      ? void 0
-      : (_event_detail_inputs_2 = _event_detail2.inputs[2]) === null ||
-        _event_detail_inputs_2 === void 0
-      ? void 0
-      : _event_detail_inputs_2.value
-  );
-  dataLayer.push(
-    _object_spread(
-      {
-        event: BASE_EVENT_NAME,
-        leadType: formName,
-        leadEmail: leadEmail,
-        leadPhone: leadPhone,
-      },
-      !!projectTitle && { projectTitle: projectTitle }
-    )
-  );
-}
-function sendProjectEventToGTM(event) {
-  var _event_detail_inputs_,
-    _event_detail,
-    _event_detail_inputs_1,
-    _event_detail1,
-    _event_detail_inputs_2,
-    _event_detail2;
-  var formName = "proyecto";
-  var leadEmail =
-    (_event_detail = event.detail) === null || _event_detail === void 0
-      ? void 0
-      : (_event_detail_inputs_ = _event_detail.inputs[7]) === null ||
-        _event_detail_inputs_ === void 0
-      ? void 0
-      : _event_detail_inputs_.value;
-  var leadPhone =
-    (_event_detail1 = event.detail) === null || _event_detail1 === void 0
-      ? void 0
-      : (_event_detail_inputs_1 = _event_detail1.inputs[9]) === null ||
-        _event_detail_inputs_1 === void 0
-      ? void 0
-      : _event_detail_inputs_1.value;
-  var projectTitle = cleanText(
-    (_event_detail2 = event.detail) === null || _event_detail2 === void 0
-      ? void 0
-      : (_event_detail_inputs_2 = _event_detail2.inputs[0]) === null ||
-        _event_detail_inputs_2 === void 0
-      ? void 0
-      : _event_detail_inputs_2.value
-  );
-  dataLayer.push({
-    event: BASE_EVENT_NAME,
-    leadType: formName,
-    leadEmail: leadEmail,
-    leadPhone: leadPhone,
-    projectTitle: projectTitle,
+  $(document).on("keydown", (e) => {
+    if (e.key === "Escape") bwToggle(false);
   });
-}
-function sendWSPEventToGTM(event) {
-  var _event_detail_inputs_,
-    _event_detail,
-    _event_detail_inputs_1,
-    _event_detail1,
-    _event_detail_inputs_2,
-    _event_detail2;
-  var formName = "whatsapp";
-  var leadEmail =
-    (_event_detail = event.detail) === null || _event_detail === void 0
-      ? void 0
-      : (_event_detail_inputs_ = _event_detail.inputs[8]) === null ||
-        _event_detail_inputs_ === void 0
-      ? void 0
-      : _event_detail_inputs_.value;
-  var leadPhone =
-    (_event_detail1 = event.detail) === null || _event_detail1 === void 0
-      ? void 0
-      : (_event_detail_inputs_1 = _event_detail1.inputs[10]) === null ||
-        _event_detail_inputs_1 === void 0
-      ? void 0
-      : _event_detail_inputs_1.value;
-  var projectTitle = cleanText(
-    (_event_detail2 = event.detail) === null || _event_detail2 === void 0
-      ? void 0
-      : (_event_detail_inputs_2 = _event_detail2.inputs[0]) === null ||
-        _event_detail_inputs_2 === void 0
-      ? void 0
-      : _event_detail_inputs_2.value
-  );
-  dataLayer.push(
-    _object_spread(
-      {
-        event: BASE_EVENT_NAME,
-        leadType: formName,
-        leadEmail: leadEmail,
-        leadPhone: leadPhone,
-      },
-      !!projectTitle && { projectTitle: projectTitle }
-    )
-  );
-}
-var formsIdFnMap = {
-  560: sendModelEventToGTM,
-  523: sendGralEventToGTM,
-  988: sendProjectEventToGTM,
-  1022: sendWSPEventToGTM,
-};
-function sendFormEventToGTM(event) {
-  var _event_detail;
-  var contactFormId =
-    (_event_detail = event.detail) === null || _event_detail === void 0
-      ? void 0
-      : _event_detail.contactFormId;
-  var formFunction = formsIdFnMap[contactFormId];
-  formFunction(event);
-}
-addEventListener("message", function (message) {
-  try {
-    if (
-      message.data &&
-      typeof message.data === "string" &&
-      message.data.includes("chatbotLead")
-    ) {
-      var dataObj = JSON.parse(message.data);
-      dataLayer.push(
-        _object_spread_props(_object_spread({}, dataObj), {
-          event: "newChatbotLead",
-          leadEmail: dataObj.clientEmail,
-          leadPhone: dataObj.clientPhone,
-          projectTitle: dataObj.project,
-          leadType: "chatbot",
-        })
-      );
-    }
-  } catch (e) {
-    console.log(e);
-  }
+
 });

@@ -1,4 +1,6 @@
-<?php ?>
+<?php 
+$rentas_repeater = get_field('selector_de_renta');
+?>
 
 <div class="wp-block-contact-form-7-contact-form-selector">
   <div role="form" class="wpcf7 wpcf7Floatante" id="wpcf7-f988-o1" lang="es-ES" dir="ltr">
@@ -27,9 +29,18 @@
               <input type="hidden" name="correosVentas" class="correosVentas" >
               <input type="hidden" name="logoProyecto" class="logoProyecto">
               <input type="hidden" name="urlProyecto" class="urlProyecto" value="<?php echo get_permalink();?>">
-  
+
+              <input type="hidden" name="nombreAsesor" class="nombreAsesor" value="<?php echo get_field('nombre_asesor'); ?>">
+              <input type="hidden" name="cargoAsesor" class="cargoAsesor" value="<?php echo get_field('cargo_asesor'); ?>">
+                            <input type="hidden" name="emailAsesor" class="emailAsesor" value="<?php echo get_field('email_asesor') ? get_field('email_asesor') : 'brickinmobiliaria2020@gmail.com'; ?>">
+              <input type="hidden" name="telefonoAsesor" class="telefonoAsesor" value="<?php echo get_field('telefono_asesor'); ?>">
+              <input type="hidden" name="direccionSalaVentas" class="direccionSalaVentas" value="<?php echo get_field('direccion_sala_de_ventas'); ?>">
+              <input type="hidden" name="horarioAtencion" class="horarioAtencion" value="<?php echo get_field('horario_de_atencion'); ?>">
+
               <input type="hidden" name="fuenteSbj" class="fuenteSbj">
               <input type="hidden" name="medioSbj" class="medioSbj">
+			  <input type="hidden" name="primerFuenteSbj" class="primerFuenteSbj">
+              <input type="hidden" name="primerMedioSbj" class="primerMedioSbj">
           </div>
           <div class="form-row">
               <div class="form-group col-md-12 ">
@@ -55,9 +66,23 @@
                       </div>
                   </div>
               </div>
-              <div class="form-group w-100">
+              <!-- <div class="form-group w-100">
                   <label class="label" for="texAreaMensajeCotizar">Consulta</label>
                   <input class="form-control" id="texAreaMensajeCotizar" name="texAreaMensajeCotizar"></input>
+              </div> -->
+            <div class="form-group col-md-12 py-4">
+                  <select class="form-control" id="selectRenta" name="selectRenta" required aria-label="¿Cuál es tu renta complementada estimada?">
+                      <option value="" disabled selected>¿Cuál es tu renta complementada estimada?</option>
+                        <?php if (!empty($rentas_repeater)): ?>
+                        <?php foreach ($rentas_repeater as $renta): ?>
+                            <option value="<?php echo esc_html($renta['item_de_renta']); ?>"><?php echo esc_html($renta['item_de_renta']); ?></option>
+                        <?php endforeach; ?>
+                        <?php else: ?>
+                            <option value="$1.400.000 a $2.000.000">$1.400.000 a $2.000.000</option>
+                            <option value="$2.000.000 a $2.500.000">$2.000.000 a $2.500.000</option>
+                            <option value="Más de $2.500.000">Más de $2.500.000</option>
+                        <?php endif; ?>
+                  </select>
               </div>
               <div class="form-group col-md-12 ">
                   <div class="custom-control custom-checkbox">

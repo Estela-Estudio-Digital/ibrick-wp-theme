@@ -57,18 +57,21 @@
             </li>
             <li class="d-md-block">
               <a href="<?php echo site_url('somos-brick');?>" class="text-white d-block mb-2">Somos Brick</a>
-              <a href="https://pvi.cl/propietarios/brick/propietarios/login" target="_blank" class="text-white d-block mb-2 contactoModalBtn">Postventa</a>
+              <a href="https://ibrick.cl/postventa/" class="text-white d-block mb-2 ">Postventa</a>
               <a href="#" class="text-white contactoModalBtn">Contáctanos</a>
             </li>
           </ul>
 
         </div>
     </div>
+	  <br>
     <div class="row justify-content-end">
-      <div class="col-lg-6 mb-2">
+		
+     <!-- <div class="col-lg-6 mb-2">
         <img src="<?php bloginfo('template_directory');?>/assets/img/footer-logo-hall.svg" alt="Pertecenecmos a la Asociación de Desarrolladores Inmobiliarios" class="w-100">
-      </div>
-      <span style="height:2px; width: 100%; background-color: #f2f2f2;"></span>
+      </div> -->
+		
+      <span style="height:1px; width: 100%; background-color: #f2f2f2;"></span>
     </div>
     <div class="row">
       <div class="col-sm-12 pt-2">
@@ -96,7 +99,7 @@
                   <div class="col-md-6 d-flex align-items-center">
 
                     <div class="wp-block-contact-form-7-contact-form-selector w-100">
-                      <div class="wpcf7 brickcf7 w-100" role="form" id="wpcf7-f523-o1" lang="es-ES" dir="ltr" class="w-100 wp">
+                      <div class="wpcf7 wpcf7Contact w-100" role="form" id="wpcf7-f523-o1" lang="es-ES" dir="ltr" class="w-100 wp">
                         <div class="screen-reader-response">
                             <p role="status" aria-live="polite" aria-atomic="true"></p>
                             <ul></ul>
@@ -121,6 +124,8 @@
                               <input type="hidden" name="_wpcf7_posted_data_hash" value="">
                               <input type="hidden" name="fuenteSbj" class="fuenteSbj">
                               <input type="hidden" name="medioSbj" class="medioSbj">
+								              <input type="hidden" name="primerFuenteSbj" class="primerFuenteSbj">
+              <input type="hidden" name="primerMedioSbj" class="primerMedioSbj">
                               <input type="hidden" name="nombreProyecto" class="nombreProyecto">
                             </div>
                             
