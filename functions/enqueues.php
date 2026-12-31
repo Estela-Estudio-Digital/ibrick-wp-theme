@@ -131,7 +131,9 @@ if (! function_exists('bk_enqueues')) {
 		);
         wp_enqueue_script('brick-event-lib');
 
-        wp_register_script('main', get_template_directory_uri() . '/assets/js/main.js', false, null, true);
+        // ver = fecha de modificación: cada deploy cambia la URL y el navegador no usa el main.js cacheado
+        wp_register_script('main', get_template_directory_uri() . '/assets/js/main.js', false, filemtime(get_template_directory() . '/assets/js/main.js'), true);
+
 
         $script_link = array(
             'data' => ""

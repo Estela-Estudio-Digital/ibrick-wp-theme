@@ -183,7 +183,7 @@ if ($depicter) : ?>
     </div>
 </section>
 <?php endif; endif;?>
-
+    <?php the_content(); ?>
 <?php
 $ids_2 = get_field('proyectos_destacados', 5, false);
 $query = new WP_Query(array(

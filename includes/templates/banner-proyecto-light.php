@@ -69,7 +69,7 @@
                         <img src="<?php echo $caracteristicas_complemento['url'];?>" alt="<?php echo $caracteristicas_complemento['alt'];?>" class="w-100">
                     </a>
                 <?php endif; ?>
-                    <a class="complement-ads-bottom bottom-banner" style="<?php echo ($caracteristicas_complemento) ? "--bottom-banner-top:250px" : "top:130px"; ?>" href="https://creditos.banca.me/preloan?origin=brick&partner=Brick" target="_blank" rel="noopener">
+                    <a class="complement-ads-bottom bottom-banner" style="<?php echo ($caracteristicas_complemento) ? "--bottom-banner-top:250px" : "top:130px"; ?>" href="<?php echo $url_simulador ? $url_simulador : 'https://creditos.banca.me/preloan?origin=brick&partner=Brick'; ?>" target="_blank" rel="noopener">
                       <img class="w-100" src="<?php echo get_template_directory_uri(); ?>/assets/img/btn-simula.png" alt="simula">
                     </a>
             </div>

@@ -250,6 +250,8 @@ $correos_ventas = $grupo_de_datos['correos_ventas'];
 
                                     <input type="hidden" name="fuenteSbj" class="fuenteSbj">
                                     <input type="hidden" name="medioSbj" class="medioSbj">
+									              <input type="hidden" name="primerFuenteSbj" class="primerFuenteSbj">
+              <input type="hidden" name="primerMedioSbj" class="primerMedioSbj">
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col-md-12 ">

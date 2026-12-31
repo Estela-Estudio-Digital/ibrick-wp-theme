@@ -43,6 +43,8 @@ bk_main_before();
                               <input type="hidden" name="_wpcf7_posted_data_hash" value="">
                               <input type="hidden" name="fuenteSbj" class="fuenteSbj">
                               <input type="hidden" name="medioSbj" class="medioSbj">
+								              <input type="hidden" name="primerFuenteSbj" class="primerFuenteSbj">
+              <input type="hidden" name="primerMedioSbj" class="primerMedioSbj">
                               <input type="hidden" name="nombreProyecto" class="nombreProyecto">
                             </div>
                             

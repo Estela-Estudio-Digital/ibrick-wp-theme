@@ -72,6 +72,8 @@ get_template_part('includes/header');
         $url_360 = get_field('url_360');
         $text_360 = get_field('text_360');
 
+		$url_simulador = get_field('url_simulador');
+
         $terms = wp_get_post_terms($post->ID, 'ubicaciones');
         if (!empty($terms)) {
             foreach ($terms as $term) {
@@ -688,6 +690,7 @@ include(locate_template('./includes/templates/banner-pasos.php', false, false));
 <?php if ($correos_ventas) : ?>
 <section class="contact-floating-container">
     <ul class="contact-floating-list mb-4 mr-4 d-flex flex-column justify-content-between align-items-end">
+        
             <li class="contact-floating-form">
                 <a href="#" class="contact-floating-link contactFloatingForm d-block">
                     <img class="w-100" src="<?php bloginfo('template_directory');?>/assets/img/btn-form.svg" alt="contacto" width="60" height="60">

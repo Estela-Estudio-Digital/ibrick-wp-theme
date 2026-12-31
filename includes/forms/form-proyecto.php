@@ -32,13 +32,15 @@ $rentas_repeater = get_field('selector_de_renta');
 
               <input type="hidden" name="nombreAsesor" class="nombreAsesor" value="<?php echo get_field('nombre_asesor'); ?>">
               <input type="hidden" name="cargoAsesor" class="cargoAsesor" value="<?php echo get_field('cargo_asesor'); ?>">
-              <input type="hidden" name="emailAsesor" class="emailAsesor" value="<?php echo get_field('email_asesor'); ?>">
+                            <input type="hidden" name="emailAsesor" class="emailAsesor" value="<?php echo get_field('email_asesor') ? get_field('email_asesor') : 'brickinmobiliaria2020@gmail.com'; ?>">
               <input type="hidden" name="telefonoAsesor" class="telefonoAsesor" value="<?php echo get_field('telefono_asesor'); ?>">
               <input type="hidden" name="direccionSalaVentas" class="direccionSalaVentas" value="<?php echo get_field('direccion_sala_de_ventas'); ?>">
               <input type="hidden" name="horarioAtencion" class="horarioAtencion" value="<?php echo get_field('horario_de_atencion'); ?>">
 
               <input type="hidden" name="fuenteSbj" class="fuenteSbj">
               <input type="hidden" name="medioSbj" class="medioSbj">
+			  <input type="hidden" name="primerFuenteSbj" class="primerFuenteSbj">
+              <input type="hidden" name="primerMedioSbj" class="primerMedioSbj">
           </div>
           <div class="form-row">
               <div class="form-group col-md-12 ">

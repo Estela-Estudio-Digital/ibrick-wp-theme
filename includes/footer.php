@@ -99,7 +99,7 @@
                   <div class="col-md-6 d-flex align-items-center">
 
                     <div class="wp-block-contact-form-7-contact-form-selector w-100">
-                      <div class="wpcf7 brickcf7 w-100" role="form" id="wpcf7-f523-o1" lang="es-ES" dir="ltr" class="w-100 wp">
+                      <div class="wpcf7 wpcf7Contact w-100" role="form" id="wpcf7-f523-o1" lang="es-ES" dir="ltr" class="w-100 wp">
                         <div class="screen-reader-response">
                             <p role="status" aria-live="polite" aria-atomic="true"></p>
                             <ul></ul>
@@ -124,6 +124,8 @@
                               <input type="hidden" name="_wpcf7_posted_data_hash" value="">
                               <input type="hidden" name="fuenteSbj" class="fuenteSbj">
                               <input type="hidden" name="medioSbj" class="medioSbj">
+								              <input type="hidden" name="primerFuenteSbj" class="primerFuenteSbj">
+              <input type="hidden" name="primerMedioSbj" class="primerMedioSbj">
                               <input type="hidden" name="nombreProyecto" class="nombreProyecto">
                             </div>
                             

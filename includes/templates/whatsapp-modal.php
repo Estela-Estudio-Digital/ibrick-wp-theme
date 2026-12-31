@@ -95,7 +95,7 @@
             </ul>
         </div>
         <div class="wp-block-contact-form-7-contact-form-selector">
-            <div role="form" class="wpcf7 wpcf7Whatsapp" id="wpcf7-f1022-o1" lang="es-ES" dir="ltr">
+            <div role="form" class="wpcf7 wpcf7Whatsapp" id="wpcf7-f988-o1" lang="es-ES" dir="ltr">
                 <div class="screen-reader-response">
                     <p role="status" aria-live="polite" aria-atomic="true"></p>
                     <ul></ul>
@@ -109,13 +109,13 @@
                     name="formulario_whatsapp"
                 >
                     <div style="display: none;">
-                        <input type="hidden" name="_wpcf7" value="1022">
+                        <input type="hidden" name="_wpcf7" value="988">
                         <?php 
                             $plugin_data = get_plugin_data( ABSPATH . 'wp-content/plugins/contact-form-7/wp-contact-form-7.php' );
                             echo '<input type="hidden" name="_wpcf7_version" value="'.$plugin_data['Version'].'">';
                         ?>
                         <input type="hidden" name="_wpcf7_locale" value="en_US">
-                        <input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f1022-o1">
+                        <input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f988-o1">
                         <input type="hidden" name="_wpcf7_container_post" value="0">
                         <input type="hidden" name="nombreProyecto" class="nombreProyecto">
                         <input type="hidden" name="correosVentas" class="correosVentas" >
@@ -125,6 +125,8 @@
             
                         <input type="hidden" name="fuenteSbj" class="fuenteSbj">
                         <input type="hidden" name="medioSbj" class="medioSbj">
+						<input type="hidden" name="primerFuenteSbj" class="primerFuenteSbj">
+                        <input type="hidden" name="primerMedioSbj" class="primerMedioSbj">
                     </div>
                     <div class="form-row">
                         <div class="form-group col-md-12 ">
