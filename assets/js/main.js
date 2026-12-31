@@ -886,9 +886,8 @@ $(function () {
     if (event.originalEvent) {
       window.BrickEventLib.handleWPCF7Events(event.originalEvent);
     }
-    const pdfUrl = event.detail.apiResponse.pdf_api_response_url;
-    const token = event.detail.apiResponse.pdf_api_client_token;
-    const cotId = event.detail.apiResponse.pdf_api_cot_id;
+    // La URL del PDF la obtiene el servidor; el token de PlanOK nunca llega al navegador.
+    const pdfUrl = event.detail.apiResponse.pdf_api_pdf_url;
     // const leadEmail = event.detail.inputs[7].value;
     // const leadPhone = event.detail.inputs[9].value;
 
@@ -930,60 +929,17 @@ $(function () {
     $(".swal2-confirm").addClass("btn btn-secondary cotizar-btn d-none");
 
     let fireCotEmail = false;
-    if (!pdfUrl?.error_data && token && cotId) {
-      console.log({ pdfUrl, token, cotId });
-      const hasError = cotId[0]?.hasError;
-
-      if (!hasError && !cotId?.message) {
-        $(".btn-pok-spinner").show();
-        const myHeaders = new Headers();
-        myHeaders.append("accept", "application/json");
-        myHeaders.append("Authorization", token);
-
-        const requestOptions = {
-          method: "GET",
-          headers: myHeaders,
-          redirect: "follow",
-        };
-
-        fetch(
-          "https://api-gci-rest.integracionplanok.io/api/cotizaciones/" +
-            cotId[0].id_cotizacion +
-            "/pdf?tipoDescarga=0",
-          requestOptions
-        )
-          .then((response) => response.json())
-          .then((result) => {
-            console.log({ result });
-            if (result?.url) {
-              $(".btn-pok-cot").attr("href", result.url);
-              $(".btn-pok-spinner").removeClass("d-flex").addClass("d-none");
-              $(".btn-pok-cot").removeClass("d-none");
-
-              $("#inputNamePok").val(event.target.inputNameCotizar.value);
-              $("#inputLastNamePok").val(
-                event.target.inputLastNameCotizar.value
-              );
-              $("#inputEmailPok").val(event.target.inputEmailCotizar.value);
-              $("#inputUrlPok").val(result.url);
-              fireCotEmail = true;
-            }
-            if (!result.url && result?.message) {
-              throw new Error(result.message);
-            }
-          })
-          .catch((error) => {
-            console.error(error);
-            $(".btn-pok-spinner").removeClass("d-flex").addClass("d-none");
-            fireCotEmail = false;
-          })
-          .finally((data) => {
-            $(".swal2-confirm.cotizar-btn").removeClass("d-none");
-            console.log("finalized: ", data);
-          });
-      }
-      $(".btn-spinner").hide();
+    $(".btn-pok-spinner").removeClass("d-flex").addClass("d-none");
+    if (pdfUrl) {
+      $(".btn-pok-cot").attr("href", pdfUrl).removeClass("d-none");
+      $("#inputNamePok").val(event.target.inputNameCotizar.value);
+      $("#inputLastNamePok").val(event.target.inputLastNameCotizar.value);
+      $("#inputEmailPok").val(event.target.inputEmailCotizar.value);
+      $("#inputUrlPok").val(pdfUrl);
+      fireCotEmail = true;
     }
+    $(".swal2-confirm.cotizar-btn").removeClass("d-none");
+    $(".btn-spinner").hide();
 
     $(".swal2-confirm.cotizar-btn").on("click", function () {
       if (fireCotEmail) {

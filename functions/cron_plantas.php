@@ -36,8 +36,18 @@ if ( ! wp_next_scheduled( 'update_plants_list' ) ) {
   wp_schedule_event( time(), 'daily', 'update_plants_list' );
 }
 add_action( 'update_plants_list', 'update_plants_data' );
-add_action( 'wp_ajax_nopriv_update_plants_data', 'update_plants_data' );
-add_action( 'wp_ajax_update_plants_data', 'update_plants_data' );
+// El endpoint AJAX solo existe para encadenar proyectos desde process_next_project():
+// exige la clave interna para que nadie pueda lanzar la sincronización desde afuera.
+add_action( 'wp_ajax_nopriv_update_plants_data', 'update_plants_data_ajax' );
+add_action( 'wp_ajax_update_plants_data', 'update_plants_data_ajax' );
+
+function update_plants_data_ajax() {
+  if ( ! hash_equals( wp_hash( 'update_plants_data' ), (string) ( $_POST['key'] ?? '' ) ) ) {
+    wp_die( '', '', 403 );
+  }
+  update_plants_data();
+  wp_die();
+}
 
 function update_plants_data() {
   // Inicializar estadísticas
@@ -219,7 +229,8 @@ function process_next_project($current_project) {
     'blocking' => false,
     'sslverify' => false,
     'body' => [
-      'current_project' => $next_project
+      'current_project' => $next_project,
+      'key' => wp_hash('update_plants_data'),
     ]
   ]);
 }

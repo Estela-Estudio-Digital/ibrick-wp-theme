@@ -22,7 +22,6 @@ function action_wpcf7_mail_sent($contact_form){
     
         $regularClientData = wp_remote_retrieve_body($regularClient);
         $decoded_regular_client_data = json_decode($regularClientData, true);
-        $submission->add_result_props( array( 'pdf_api_client_token' => $access_token ) );
     
         $clientId = $decoded_regular_client_data['id'];
     
@@ -51,7 +50,6 @@ function action_wpcf7_mail_sent($contact_form){
     
             $clientId = $decoded_new_client_data['id'];
         }
-        $submission->add_result_props( array( 'pdf_api_client_id' => $clientId ) );
         // 3-. Agregar cotización
 
         $dt = new DateTime();
@@ -93,8 +91,29 @@ function action_wpcf7_mail_sent($contact_form){
         $cotizacionData = wp_remote_retrieve_body($cotizacion);
         $decoded_cotizacion_data = json_decode($cotizacionData, true);
     
-        $idCotizacion = $decoded_cotizacion_data[0]['id_cotizacion'];
-        $submission->add_result_props( array( 'pdf_api_cot_id' => $decoded_cotizacion_data ) );
+        $idCotizacion = $decoded_cotizacion_data[0]['id_cotizacion'] ?? null;
+
+        // 4-. Obtener la URL del PDF desde el servidor: el token de PlanOK nunca debe llegar al navegador.
+        if ($idCotizacion && empty($decoded_cotizacion_data[0]['hasError'])) {
+            $pdf = wp_remote_get($BASE_URL . '/cotizaciones/' . intval($idCotizacion) . '/pdf?tipoDescarga=0', array(
+                'timeout' => 30,
+                'headers' => array(
+                    'accept' => 'application/json',
+                    "Authorization" => $access_token
+                )
+            ));
+            $pdfData = json_decode(wp_remote_retrieve_body($pdf), true);
+            if (!empty($pdfData['url'])) {
+                $submission->add_result_props(array( 'pdf_api_pdf_url' => esc_url_raw($pdfData['url']) ));
+            } else {
+                // Solo un código de paso al navegador; el detalle queda en el log del servidor.
+                $submission->add_result_props(array( 'pdf_api_error' => 'pdf' ));
+                error_log('[PlanOK] PDF sin URL para cotización ' . $idCotizacion . ': ' . (is_wp_error($pdf) ? $pdf->get_error_message() : wp_remote_retrieve_body($pdf)));
+            }
+        } else {
+            $submission->add_result_props(array( 'pdf_api_error' => $access_token ? 'cotizacion' : 'login' ));
+            error_log('[PlanOK] Cotización fallida (login ' . ($access_token ? 'ok' : 'falló') . '): ' . (is_wp_error($cotizacion) ? $cotizacion->get_error_message() : $cotizacionData));
+        }
     }
 
 }
